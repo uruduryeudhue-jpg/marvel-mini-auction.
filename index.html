@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>Marvel Mini Auction</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">M</span><span>MARVEL <b>MINI AUCTION</b></span></div>
+    <div class="top-purse">STARTING PURSE <strong>200 Cr</strong></div>
+  </header>
+
+  <main class="wrap">
+    <section id="setup" class="panel setup">
+      <div class="eyebrow">ONLINE MULTIPLAYER • FIRST VERSION</div>
+      <h1>Build your <span>superhero team.</span></h1>
+      <p class="muted">Create a private room or join a friend's room code. Every manager starts with 200 Cr.</p>
+      <div class="config-note" id="configNote">Connect your Supabase project to enable online rooms. See README.md.</div>
+      <label>Your manager name</label>
+      <input id="nameInput" maxlength="18" placeholder="Enter your name">
+      <div class="actions">
+        <button id="createBtn" class="primary">Create auction room</button>
+      </div>
+      <div class="join-row">
+        <input id="codeInput" maxlength="6" placeholder="ROOM CODE" autocapitalize="characters">
+        <button id="joinBtn" class="secondary">Join room</button>
+      </div>
+      <p class="small muted">This is a fan-made, unofficial game prototype. Not affiliated with Marvel.</p>
+    </section>
+
+    <section id="game" class="hidden">
+      <div class="roombar panel">
+        <div><span class="muted small">ROOM CODE</span><strong id="roomCode">------</strong></div>
+        <div><span class="muted small">STATUS</span><strong id="roomStatus">WAITING</strong></div>
+        <button id="copyCodeBtn" class="secondary compact">Copy code</button>
+      </div>
+
+      <section class="auction panel">
+        <div class="auction-head">
+          <div><span class="eyebrow">NOW UP FOR AUCTION</span><h2 id="characterName">Waiting for auction…</h2><p class="muted" id="characterRole">Invite friends, then the host can start.</p></div>
+          <div class="timer" id="timer">--<small>SEC</small></div>
+        </div>
+        <div class="hero-art" id="heroArt"><div class="hero-placeholder">MARVEL<br><b>AUCTION</b></div></div>
+        <div class="bid-info">
+          <div><span class="muted small">CURRENT BID</span><strong id="currentBid">0 Cr</strong></div>
+          <div class="bid-leader"><span class="muted small">HIGHEST BIDDER</span><strong id="bidLeader">No bids yet</strong></div>
+        </div>
+        <div class="bid-controls">
+          <button id="bidBtn" class="primary bid-button" disabled>BID +1 Cr</button>
+          <button id="startBtn" class="secondary hidden">Start auction</button>
+          <button id="nextBtn" class="secondary hidden">Sell / Next</button>
+        </div>
+        <p class="small muted" id="auctionMessage">The host controls the auction.</p>
+      </section>
+
+      <section class="columns">
+        <div class="panel">
+          <div class="section-title"><h3>Managers</h3><span id="playerCount" class="pill">0</span></div>
+          <div id="playersList" class="players-list"></div>
+        </div>
+        <div class="panel">
+          <div class="section-title"><h3>Your squad</h3><span id="squadCount" class="pill">0</span></div>
+          <div id="squadList" class="squad-list"><p class="muted small">No characters purchased yet.</p></div>
+        </div>
+      </section>
+      <button id="leaveBtn" class="leave">Leave room</button>
+    </section>
+    <div id="toast" class="toast hidden"></div>
+  </main>
+  <footer>Fan-made community game • Play fairly • No real-money bidding</footer>
+  <script src="app.js"></script>
+</body>
+</html>
